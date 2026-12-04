@@ -768,16 +768,14 @@ void NNSi_G3dFuncSbc_BB (NNSG3dRS * rs, u32 opt)
             G3_MtxMode(GX_MTXMODE_POSITION_VECTOR);
             G3_LoadMtx43(NNS_G3dGlbGetInvSrtCameraMtx());
 
-            draw_msg_t * msg;
-            msg = malloc( sizeof( draw_msg_t ) );
-            msg->type = DRAW_CMD_G3_CMD_LIST;
+            draw_msg_t msg = {};
+            msg.type = DRAW_CMD_G3_CMD_LIST;
             u8 * cmdBuf = malloc(sizeof(MtxFx43) + sizeof(VecFx32) + sizeof(u32) );
             *(u32*)cmdBuf = GX_PACK_OP(G3OP_MTX_POP, G3OP_MTX_MODE, G3OP_MTX_LOAD_4x3, G3OP_NOP);
             memcpy(cmdBuf+4, &bbcmd1[3], sizeof(MtxFx43) + sizeof(VecFx32));
-            msg->data.ptr = cmdBuf;
-            msg->size = (sizeof(MtxFx43) + sizeof(VecFx32) + sizeof(u32));
-            SIM_HandleG3Command( msg );
-            free( msg );
+            msg.data.ptr = cmdBuf;
+            msg.size = (sizeof(MtxFx43) + sizeof(VecFx32) + sizeof(u32));
+            SIM_HandleG3Command( &msg );
             #else
             reg_G3X_GXFIFO = GX_PACK_OP(G3OP_MTX_POP, G3OP_MTX_MODE, G3OP_MTX_LOAD_4x3, G3OP_NOP);
             MI_CpuSend32(&bbcmd1[1],
@@ -807,15 +805,13 @@ void NNSi_G3dFuncSbc_BB (NNSG3dRS * rs, u32 opt)
                          sizeof(MtxFx43) + sizeof(VecFx32));
         } else {
             #ifdef SDK_PORT
-            draw_msg_t * msg;
-            msg = malloc( sizeof( draw_msg_t ) );
-            msg->type = DRAW_CMD_G3_CMD_LIST;
+            draw_msg_t msg = {};
+            msg.type = DRAW_CMD_G3_CMD_LIST;
             u8 * cmdBuf = malloc( 18 * sizeof(u32) );
             memcpy(cmdBuf, bbcmd1, 18 * sizeof(u32));
-            msg->data.ptr = cmdBuf;
-            msg->size = (18 * sizeof(u32));
-            SIM_HandleG3Command( msg );
-            free( msg );
+            msg.data.ptr = cmdBuf;
+            msg.size = (18 * sizeof(u32));
+            SIM_HandleG3Command( &msg );
             #else
             MI_CpuSend32(&bbcmd1[0],
                          &reg_G3X_GXFIFO,
