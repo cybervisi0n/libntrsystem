@@ -50,7 +50,7 @@ void NNS_G3dGeFlushBuffer (void)
     if (NNS_G3dGeBuffer &&
         NNS_G3dGeBuffer->idx > 0) {
         #ifdef SDK_PORT
-        draw_msg_t msg = {};
+        SIM_G3_IRMsg_t msg = {};
         msg.type = DRAW_CMD_G3_CMD_LIST;
         u8 * cmdBuf = malloc( (NNS_G3dGeBuffer->idx << 2) );
         memcpy(cmdBuf, NNS_G3dGeBuffer->data, NNS_G3dGeBuffer->idx << 2);
@@ -159,7 +159,7 @@ void NNS_G3dGeBufferOP_N (u32 op, const u32 * args, u32 num)
     }
 
     #ifdef SDK_PORT
-    draw_msg_t msg = {};
+    SIM_G3_IRMsg_t msg = {};
     msg.type = DRAW_CMD_G3_CMD_LIST;
     u8 * cmdBuf = malloc( (sizeof(u8) * num << 2) + sizeof(u32) );
     *(u32*)cmdBuf = op;
